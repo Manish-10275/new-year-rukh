@@ -34,11 +34,11 @@
   const replayBtn = document.getElementById('replayBtn');
 
   const wishes = [
-    { label: 'Wish 01', text: 'Soft mornings with warm tea and zero rush.' },
-    { label: 'Wish 02', text: 'Laughter so genuine it makes your cheeks ache.' },
-    { label: 'Wish 03', text: 'Brave leaps that turn out even brighter than imagined.' },
-    { label: 'Wish 04', text: 'Calm hearts, loyal friends, and skies full of kindness.' },
-    { label: 'Wish 05', text: 'Unexpected magic finding you right when you need it most.' }
+    { label: 'Wish 01', text: 'Keep smiling like that for your whole entire life.' },
+    { label: 'Wish 02', text: 'Lots and lots of delicious chicken, whenever you crave it!' },
+    { label: 'Wish 03', text: 'Explore the world freely, one dream destination at a time.' },
+    { label: 'Wish 04', text: 'Find your dream land—and feel completely happy there.' },
+    { label: 'Wish 05', text: 'Never lose that cute, playful, childish little spark.' }
   ];
 
   // ---------- Starfield + Fireworks Canvas ----------
