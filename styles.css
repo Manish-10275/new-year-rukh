@@ -45,13 +45,13 @@ html, body {
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 40;
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
+  display: flex;
+  gap: 4px;
   padding: 0.55rem 0.9rem 0;
   pointer-events: none;
 }
 .reel-seg {
+  flex: 1;
   height: 2.5px;
   border-radius: 999px;
   background: rgba(255, 227, 168, 0.16);
@@ -63,9 +63,37 @@ html, body {
   height: 100%;
   background: linear-gradient(90deg, var(--gold), var(--amber));
   border-radius: 999px;
-  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reel-seg.filled .reel-fill { width: 100%; }
+
+/* Extra poetic / recap / countdown helpers for 3-min film */
+.recap-pills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem;
+  margin: 1.4rem auto 1rem; max-width: 600px;
+}
+.recap-pills span {
+  padding: 0.5rem 1.05rem; border-radius: 999px;
+  border: 1px solid rgba(255, 227, 168, 0.28);
+  background: rgba(255, 184, 77, 0.08);
+  color: var(--gold); font-size: 0.88rem; letter-spacing: 0.04em;
+}
+.poetic-stack { display: grid; gap: 1.25rem; max-width: 680px; margin: 1.2rem auto 0; }
+.poetic-line {
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(1.35rem, 3.6vw, 2rem); line-height: 1.38;
+  color: var(--ink);
+}
+.poetic-line.warm { color: var(--gold); }
+.countdown-num {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(5.5rem, 20vw, 10rem); line-height: 1;
+  color: var(--amber);
+  text-shadow: 0 0 60px rgba(255, 184, 77, 0.6);
+  margin: 0.8rem 0 1.2rem;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+.countdown-num.pop { transform: scale(1.18); }
+.grand-flip { font-size: clamp(4.2rem, 15vw, 7.6rem); margin-bottom: 1.2rem; }
 
 /* Vignette depth for filmic aesthetic */
 .ambient-glow {
@@ -304,7 +332,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5.5rem 1.25rem 5.5rem;
+  padding: 4.5rem 1.25rem 3.2rem;
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
