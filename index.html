@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1428" />
+  <title>Happy New Year 2027, Rukh</title>
+  <meta name="description" content="A cozy midnight lantern sky made just for Rukh to ring in 2027." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230f1428'/%3E%3Cpath d='M36 14c-8 1-14 8-14 17 0 9 7 17 17 17 3 0 6-1 9-2-3 5-9 8-16 8-11 0-20-9-20-20 0-11 9-20 20-20 2 0 3 0 4 0z' fill='%23ffb84d'/%3E%3Ccircle cx='44' cy='20' r='3' fill='%23ffe3a8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Full-screen starfield + fireworks canvas -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Intro Gate Modal -->
+  <div id="introGate" class="gate-backdrop" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-card">
+      <div class="gate-lantern" aria-hidden="true">
+        <svg viewBox="0 0 80 104" fill="none">
+          <path d="M40 8C24 8 15 24 17 44C19 60 25 74 28 78H52C55 74 61 60 63 44C65 24 56 8 40 8Z" fill="url(#lg1)" stroke="#ffe3a8" stroke-opacity="0.7" stroke-width="1.5"/>
+          <ellipse cx="40" cy="78" rx="12" ry="4" fill="#3a2315"/>
+          <ellipse cx="40" cy="78" rx="6" ry="2.5" fill="#fff0bd"/>
+          <path d="M36 80L34 94M44 80L46 94" stroke="#ffb84d" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+          <defs>
+            <radialGradient id="lg1" cx="50%" cy="68%" r="60%">
+              <stop offset="0%" stop-color="#fff4c7"/>
+              <stop offset="48%" stop-color="#ffb84d"/>
+              <stop offset="100%" stop-color="#d4633e"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="gate-eyebrow">Midnight Delivery &middot; Dec 31, 2026</p>
+      <h1 id="gateTitle" class="gate-title">Hey, <em>Rukh</em></h1>
+      <p class="gate-copy">Before the clock strikes twelve, someone lit a small sky just for you. Want gentle music box chimes while it unfolds?</p>
+      <div class="gate-actions">
+        <button id="startWithSound" class="btn btn-primary" type="button">
+          <span class="btn-dot" aria-hidden="true"></span>
+          Play with chimes
+        </button>
+        <button id="startSilent" class="btn btn-ghost" type="button">Open quietly</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cinematic top progress reel -->
+  <div id="reelBar" class="reel-bar" aria-hidden="true"></div>
+
+  <!-- Minimal top HUD -->
+  <header class="hud" aria-label="Story controls">
+    <div class="hud-brand">
+      <span class="hud-star" aria-hidden="true">&#10022;</span>
+      <span>For Rukh &middot; 2027</span>
+    </div>
+    <nav id="progressDots" class="progress-dots" aria-label="Story scenes"></nav>
+    <button id="soundToggle" class="icon-btn" type="button" aria-label="Toggle music" aria-pressed="false" title="Toggle music">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+    </button>
+  </header>
+
+  <!-- Main stage -->
+  <main class="stage" id="stage">
+    <!-- Scene 0: Warm Opening -->
+    <section class="scene active" data-scene="0">
+      <div class="scene-inner center-text">
+        <p class="eyebrow anim-in">Chapter 01 &middot; Just before midnight</p>
+        <h2 class="display-xl anim-in d1">Hi, <em>Rukh</em></h2>
+        <p class="subline anim-in d2">I really, genuinely like your name, by the way.</p>
+        <p class="hand-note anim-in d3">(and honestly, the warmth you bring with it too.)</p>
+      </div>
+    </section>
+
+    <!-- Scene 1: Realization -->
+    <section class="scene" data-scene="1">
+      <div class="scene-inner center-text">
+        <p class="eyebrow anim-in">The clock is ticking</p>
+        <p class="display-md anim-in d1">2026 is quietly packing its bags...</p>
+        <p class="display-sm soft anim-in d2">and I almost did what everyone else does.</p>
+        <div class="mini-pill anim-in d3">31 Dec &rarr; 01 Jan</div>
+      </div>
+    </section>
+
+    <!-- Scene 2: Fake Chat Box -->
+    <section class="scene" data-scene="2">
+      <div class="scene-inner center-text">
+        <p class="eyebrow anim-in">Draft #1 (rejected immediately)</p>
+        <div class="chat-mock anim-in d1">
+          <div class="chat-header">
+            <span class="chat-avatar">R</span>
+            <div>
+              <strong>Rukh</strong>
+              <small>active now &middot; last minute of 2026</small>
+            </div>
+            <span class="chat-time">11:59 PM</span>
+          </div>
+          <div class="chat-body">
+            <div class="chat-bubble-in">Almost 2027!!</div>
+            <div class="chat-composer">
+              <span id="typedDraft" class="typed-draft"></span><span class="caret" aria-hidden="true"></span>
+              <button id="sendDraftBtn" class="chat-send" type="button">Send</button>
+            </div>
+          </div>
+          <div id="draftStamp" class="rejected-stamp" aria-hidden="true">TOO ORDINARY</div>
+        </div>
+        <p id="chatCaption" class="subline compact anim-in d2">Tap Send or watch what happens...</p>
+      </div>
+    </section>
+
+    <!-- Scene 3: Big Reveal Words -->
+    <section class="scene" data-scene="3">
+      <div class="scene-inner center-text">
+        <p class="eyebrow anim-in">Because someone like you deserves better</p>
+        <p class="display-md anim-in d1">So I stopped typing, and decided to make you something</p>
+        <div class="special-word anim-in d2" aria-label="Special">
+          <span>S</span><span>P</span><span>E</span><span>C</span><span>I</span><span>A</span><span>L</span>
+        </div>
+        <p class="hand-note anim-in d3">a sky full of little wishes, lit just for you.</p>
+      </div>
+    </section>
+
+    <!-- Scene 4: Interactive Lantern Release -->
+    <section class="scene" data-scene="4">
+      <div class="scene-inner center-text interactive-scene">
+        <p class="eyebrow">Your turn &middot; <span id="lanternCount">0</span> / 5 lanterns lit</p>
+        <h2 class="display-md">Tap each lantern to send a wish into 2027</h2>
+        <div class="lantern-field" id="lanternField" role="group" aria-label="Interactive wish lanterns">
+          <!-- Lanterns populated by JS -->
+        </div>
+        <div class="wish-toast" id="wishToast" aria-live="polite">
+          Tap any glowing lantern above to open its note.
+        </div>
+        <button id="lanternContinueBtn" class="btn btn-primary hidden-btn" type="button">
+          Watch midnight arrive &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- Scene 5: 2026 -> 2027 Flip + Hero Illustration + Secret Wish -->
+    <section class="scene" data-scene="5">
+      <div class="scene-inner hero-layout">
+        <div class="year-flip-wrap anim-in">
+          <span class="year-static">202</span>
+          <span class="year-slot" aria-label="Year turning from 2026 to 2027">
+            <span id="digitOld" class="digit-old">6</span>
+            <span id="digitNew" class="digit-new">7</span>
+          </span>
+        </div>
+        <div class="hero-card anim-in d1">
+          <div class="hero-art-frame">
+            <img src="./assets/hero.jpg" alt="Glowing paper sky lanterns drifting across a dreamy midnight indigo sky with a crescent moon" loading="eager" />
+          </div>
+          <div class="hero-card-copy">
+            <p class="eyebrow">Happy New Year 2027</p>
+            <h2 class="display-lg">To <em>Rukh</em>,</h2>
+            <p class="letter-body">
+              May 2027 be softer on the hard days, louder with laughter on the good ones, and packed with the kind of peaceful mornings that make you smile before you even check your phone. Thank you for being in my corner of the world.
+            </p>
+            <p class="letter-sign">&mdash; Always cheering for you</p>
+          </div>
+        </div>
+
+        <form id="skyWishForm" class="wish-launcher anim-in d2">
+          <label for="skyWishInput" class="wish-label">Release one secret wish of your own for 2027:</label>
+          <div class="wish-input-row">
+            <input id="skyWishInput" type="text" maxlength="90" placeholder="Write something you hope comes true..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Launch</button>
+          </div>
+          <p id="skyWishStatus" class="wish-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Scene 6: Keepsake Finale -->
+    <section class="scene" data-scene="6">
+      <div class="scene-inner center-text finale-inner">
+        <div class="keepsake-emblem anim-in">
+          <img src="./assets/keepsake.jpg" alt="Golden crescent moon cradling a cozy steaming teacup with paper stars" />
+        </div>
+        <p class="eyebrow anim-in d1">Keep this little sky in your pocket</p>
+        <h2 class="display-lg anim-in d2">Here's to a luminous <em>2027</em>, Rukh.</h2>
+        <p class="subline compact anim-in d3">Whenever a day feels heavy, come back, launch a lantern, and remember someone wished you the absolute best.</p>
+
+        <div class="insta-card anim-in d4">
+          <p class="insta-prompt">If you liked this, put a story on Insta &amp; muje mention kar dena</p>
+          <div class="insta-row">
+            <a class="insta-handle" href="https://instagram.com/i_m_manish_chouhan" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @i_m_manish_chouhan
+            </a>
+            <button id="copyHandleBtn" class="insta-copy-btn" type="button">Copy handle</button>
+          </div>
+          <p id="copyStatus" class="insta-status" aria-live="polite"></p>
+        </div>
+
+        <div class="finale-actions anim-in d4">
+          <button id="fireworkBtn" class="btn btn-primary" type="button">Light more fireworks</button>
+          <button id="replayBtn" class="btn btn-ghost" type="button">Replay from start</button>
+        </div>
+        <p class="made-by anim-in d4">Crafted for Rukh &middot; by Manish</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating bottom navigation -->
+  <footer class="bottom-nav" aria-label="Scene navigation">
+    <button id="prevBtn" class="nav-pill" type="button" aria-label="Previous scene">&larr; Back</button>
+    <span id="autoHint" class="auto-hint">Tap anywhere or press Next</span>
+    <button id="nextBtn" class="nav-pill nav-pill-accent" type="button" aria-label="Next scene">Next &rarr;</button>
+  </footer>
+
+  <!-- Floating launched wish banner layer -->
+  <div id="launchedLayer" class="launched-layer" aria-hidden="true"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
